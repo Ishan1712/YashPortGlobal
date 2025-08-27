@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yash Port Global</title>
+    <meta name="description" content="Export goods company — Your trusted sourcing partner from India." />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind (CDN build, no tooling needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config (fonts + arbitrary styles) -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui"],
+              sans: ["Inter", "ui-sans-serif", "system-ui"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root{
+        --brand-font:"Plus Jakarta Sans", ui-sans-serif, system-ui;
+        --body-font:"Inter", ui-sans-serif, system-ui;
+        color-scheme: light;
+        color:#111827;
+        background:#ffffff;
+        -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      }
+      html, body { font-family: var(--body-font); }
+      html { scroll-behavior: smooth; }
+      body { margin:0; min-width:320px; min-height:100vh; }
+      a { text-decoration: none; }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-900">
+<nav id="nav"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-300 opacity-0 -translate-y-6 pointer-events-none">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mt-3 rounded-2xl bg-white/90 backdrop-blur border border-black/5 shadow-lg">
+      <div class="flex items-center justify-between px-5 py-3">
+        <a href="#home" class="text-lg font-extrabold tracking-tight">
+          Yash Port Global
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#home" class="hover:text-black/70">Home</a>
+          <a href="#about" class="hover:text-black/70">About Us</a>
+          <a href="#products" class="hover:text-black/70">Products</a>
+          <a href="#contact" class="hover:text-black/70">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- HERO / HOME -->
+    <section id="home"
+      class="relative min-h-[110vh] w-full bg-center bg-cover flex flex-col items-center justify-center text-center"
+      style="background-image:url('assets/bg.png')">
+      <!-- overlay -->
+      <div class="absolute inset-0 bg-black/10"></div>
+
+      <!-- content -->
+      <div class="relative px-4">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)]"
+            style="font-family:var(--brand-font)">
+          Yash Port Global
+        </h1>
+        <p class="mt-4 text-lg md:text-2xl font-semibold text-white/95 drop-shadow">
+          Your trusted sourcing partner from India
+        </p>
+      </div>
+
+      <!-- scroll hint -->
+      <a href="#about" class="relative mt-16 inline-flex items-center gap-2 text-white/90 hover:text-white transition">
+        <span class="text-sm md:text-base">Scroll</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <!-- bottom fade into light background -->
+      <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24 md:h-28 bg-gradient-to-b from-transparent to-[#FFFDF7]"></div>
+      <!-- subtle seam shadow -->
+      <div class="pointer-events-none absolute -bottom-px left-0 right-0 h-6 md:h-8 opacity-30"
+           style="background:radial-gradient(100% 60% at 50% 0%, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.10) 35%, rgba(0,0,0,0) 70%);"></div>
+    </section>
+
+<!-- ABOUT (React -> static) -->
+<section id="about" class="-mt-10 md:-mt-16 bg-[#FFFDF7] relative">
+  <!-- tiny top fade to merge with Home’s bottom fade -->
+  <div class="pointer-events-none absolute top-0 left-0 right-0 h-10 md:h-14 bg-gradient-to-t from-[#FFFDF7] to-transparent"></div>
+
+  <!-- Hero with single background image -->
+  <div class="relative w-full bg-no-repeat bg-cover bg-center" style="background-image:url('assets/aboutbg.png'); min-height:145vh;">
+    <!-- LEFT: India intro (extended copy) -->
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-xl pt-16 md:pt-24">
+        <h2 class="text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900" style="font-family:var(--brand-font)">
+          India’s fields nourish the world
+        </h2>
+
+        <p class="mt-6 text-xl leading-relaxed text-slate-800">
+          From the Deccan to the Indo-Gangetic plain, India’s diverse soils and
+          seasons power a thriving farm ecosystem. Generations of growers cultivate
+          fruits, grains, and vegetables that serve local communities and reach
+          kitchens around the globe.
+        </p>
+
+        <p class="mt-6 text-xl leading-relaxed text-slate-800">
+          These advantages help India play a pivotal role in global food supply—
+          supporting affordability, diversity, and reliable availability for
+          international buyers.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: About Yash Port Global -->
+    <div class="absolute md:right-[4vw] lg:right-[6vw] md:w-[44vw] lg:w-[38vw]" style="bottom:0vh">
+      <div class="text-slate-900 px-4 sm:px-6 lg:px-0">
+        <h3 class="text-4xl font-extrabold tracking-tight mb-5" style="font-family:var(--brand-font)">
+          About Yash Port Global
+        </h3>
+
+        <p class="text-xl leading-relaxed text-slate-800">
+          Yash Port Global connects India’s farms with international buyers through
+          dependable sourcing and export-grade handling. Based in Nashik, Maharashtra,
+          we specialize in premium <strong>onions, bananas, pomegranates, tomatoes,
+          groundnuts, and corn</strong>, delivering quality consistently and on time.
+        </p>
+
+        <p class="mt-6 text-xl leading-relaxed text-slate-800">
+          We focus on long-term relationships with importers, wholesalers, and
+          distributors who value reliability, transparency, and consistent quality.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section id="products" class="py-16 md:py-24 bg-neutral-50">
+  <!-- SEO: ItemList of products -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "position": 1,
+        "name": "Onions",
+        "description": "Premium-grade red onions with uniform bulbs, high pungency, and excellent shelf life—sourced from certified farms.",
+        "image": "assets/onions.jpg",
+        "sku": "onions",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Fresh Produce"
+      },
+      {
+        "@type": "Product",
+        "position": 2,
+        "name": "Pomegranates",
+        "description": "Sweet, uniformly sized Bhagwa pomegranates with deep red arils and superior brix for export markets.",
+        "image": "assets/pomegranate.jpg",
+        "sku": "pomegranates",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Fresh Produce"
+      },
+      {
+        "@type": "Product",
+        "position": 3,
+        "name": "Tomatoes",
+        "description": "Firm, vine-ripened tomatoes selected for color, brix, and transport resilience for retail and HORECA buyers.",
+        "image": "assets/tomatoes.jpg",
+        "sku": "tomatoes",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Fresh Produce"
+      },
+      {
+        "@type": "Product",
+        "position": 4,
+        "name": "Corn (Yellow Maize)",
+        "description": "Food-grade yellow maize with low moisture, uniform grain size, and strict fumigation standards.",
+        "image": "assets/corn.jpg",
+        "sku": "corn",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Grains"
+      },
+      {
+        "@type": "Product",
+        "position": 5,
+        "name": "Groundnuts (Peanuts)",
+        "description": "HPS groundnuts (bold & java) with low aflatoxin, sorted and graded as per buyer specification.",
+        "image": "assets/groundnut.jpeg",
+        "sku": "groundnuts",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Oil Seeds"
+      },
+      {
+        "@type": "Product",
+        "position": 6,
+        "name": "Bananas (Cavendish)",
+        "description": "Grade-A Cavendish bananas, pre-cooled and packed in ventilated cartons for extended transit.",
+        "image": "assets/bananas.jpeg",
+        "sku": "bananas",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Fresh Produce"
+      },
+      {
+        "@type": "Product",
+        "position": 7,
+        "name": "Dehydrated & Dried Agro Products",
+        "description": "Premium dehydrated onions, herbs, and vegetables—hygienically processed to preserve flavor, color, and nutrition.",
+        "image": "assets/dehydrated.jpg",
+        "sku": "dehydrated-products",
+        "brand": { "@type": "Brand", "name": "Yash Port Global" },
+        "category": "Processed"
+      }
+    ]
+  }
+  </script>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <header class="mb-8 md:mb-12">
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4" style="font-family:var(--brand-font)">
+        Products by Categories
+      </h1>
+      <p class="max-w-3xl text-base md:text-lg text-neutral-700">
+        We deliver export-grade fresh produce and processed ingredients with strict
+        quality control and export-ready packing. Explore our key lines below.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      <!-- Onions -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/onions.jpg" alt="Fresh red onions ready for export"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-700/80 to-rose-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Onions</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Premium-grade red onions with uniform bulbs, high pungency, and excellent shelf life—sourced from certified farms.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">onions exporter</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">fresh red onions</span>
+          </div>
+          <a href="product-onions.html"
+             class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-rose-950 blur-2xl opacity-50"></div>
+      </article>
+
+      <!-- Bananas -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/bananas.jpeg" alt="Fresh Cavendish bananas in export boxes"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-lime-700/80 to-emerald-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Bananas (Cavendish)</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Grade-A Cavendish bananas, pre-cooled and packed in ventilated cartons for extended transit.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">cavendish banana exporter</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">fresh bananas India</span>
+          </div>
+          <a href="product-bananas.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-emerald-950 blur-2xl opacity-50"></div>
+      </article>
+
+            <!-- Dehydrated -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/dehydrated.jpg" alt="Assorted dehydrated vegetables and herbs"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-stone-700/80 to-emerald-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Dehydrated &amp; Dried Agro Products</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Premium dehydrated onions, herbs, and vegetables—hygienically processed to preserve flavor, color, and nutrition.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">dehydrated onion flakes</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">moringa powder</span>
+          </div>
+          <a href="product-dehydrated-products.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-stone-900 blur-2xl opacity-50"></div>
+      </article>
+      <!-- Pomegranates -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/pomegranate.jpg" alt="Ruby-red Bhagwa pomegranates with arils"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-red-700/80 to-fuchsia-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Pomegranates</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Sweet, uniformly sized Bhagwa pomegranates with deep red arils and superior brix for export markets.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">pomegranate exporter</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">Bhagwa pomegranate</span>
+          </div>
+          <a href="product-pomegranates.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-red-950 blur-2xl opacity-50"></div>
+      </article>
+
+      <!-- Tomatoes -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/tomatoes.jpg" alt="Vine-ripened tomatoes with glossy skin"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-red-600/80 to-amber-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Tomatoes</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Firm, vine-ripened tomatoes selected for color, brix, and transport resilience for retail and HORECA buyers.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">tomatoes exporter</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">fresh vegetables supplier</span>
+          </div>
+          <a href="product-tomatoes.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-red-950 blur-2xl opacity-50"></div>
+      </article>
+
+      <!-- Corn -->
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/corn.jpg" alt="Golden yellow corn kernels and cobs"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-600/80 to-yellow-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Corn (Yellow Maize)</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            Food-grade yellow maize with low moisture, uniform grain size, and strict fumigation standards.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">yellow maize supplier</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">corn exporter</span>
+          </div>
+          <a href="product-corn.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-amber-950 blur-2xl opacity-50"></div>
+      </article>
+
+      <!-- Groundnuts
+      <article class="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-sm ring-1 ring-black/5 bg-black">
+        <img src="assets/groundnut.jpeg" alt="Raw groundnuts in shell and kernels"
+             class="absolute inset-0 h-full w-full object-cover scale-105 transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-br from-orange-700/80 to-stone-900/80"></div>
+        <div class="relative z-10 h-full w-full p-6 md:p-7 flex flex-col justify-end text-white">
+          <h2 class="text-2xl md:text-3xl font-bold drop-shadow-sm">Groundnuts (Peanuts)</h2>
+          <p class="mt-2 text-sm md:text-base text-white/90 line-clamp-3">
+            HPS groundnuts (bold &amp; java) with low aflatoxin, sorted and graded as per buyer specification.
+          </p>
+          <div class="mt-4 flex items-center gap-2 text-sm text-white/80">
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">peanut exporter</span>
+            <span class="inline-flex rounded-full bg-white/15 px-2 py-1">HPS groundnuts</span>
+          </div>
+          <a href="product-groundnuts.html" class="mt-5 inline-flex items-center gap-2 self-start rounded-xl bg-white/90 px-3 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-white">
+            View details <span aria-hidden>↗</span>
+          </a>
+        </div>
+        <div class="pointer-events-none absolute -bottom-10 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-stone-950 blur-2xl opacity-50"></div>
+      </article> -->
+
+
+
+
+    </div>
+
+    <div class="mt-10 md:mt-14 grid gap-4 text-sm text-neutral-600 md:grid-cols-3">
+      <div class="rounded-xl bg-white p-4 ring-1 ring-black/5">
+        Global export compliance • Phytosanitary &amp; fumigation as required
+      </div>
+      <div class="rounded-xl bg-white p-4 ring-1 ring-black/5">
+        Temperature-controlled logistics • Retail &amp; HORECA packaging
+      </div>
+      <div class="rounded-xl bg-white p-4 ring-1 ring-black/5">
+        Farm-to-port traceability • Consistent grades &amp; sizing
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<!-- CONTACT -->
+<section id="contact" class="relative overflow-hidden bg-gradient-to-b from-white via-neutral-50 to-white">
+  <!-- subtle background accent -->
+  <div class="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-amber-100/60 blur-3xl"></div>
+  <div class="pointer-events-none absolute bottom-0 -left-20 h-72 w-72 rounded-full bg-rose-100/60 blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 py-16 md:py-24">
+    <!-- Heading -->
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white">Let’s Connect</span>
+      <h2 class="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight" style="font-family:var(--brand-font)">
+        Partner with Yash Port Global
+      </h2>
+      <p class="mt-3 text-neutral-700 text-lg">
+        We connect Indian farms to global buyers with export-grade quality and reliable logistics.
+        Tell us what you need — our team will respond within 24 hours.
+      </p>
+    </div>
+
+    <!-- Trust bullets -->
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+      <li class="rounded-xl bg-white p-4 ring-1 ring-black/5"> Fresh &amp; Reliable Supply — direct from trusted farmers</li>
+      <li class="rounded-xl bg-white p-4 ring-1 ring-black/5"> Export-Grade Quality — hygienic handling &amp; certification</li>
+      <li class="rounded-xl bg-white p-4 ring-1 ring-black/5"> Competitive Pricing — value-driven solutions</li>
+      <li class="rounded-xl bg-white p-4 ring-1 ring-black/5"> Timely Delivery — efficient, hassle-free shipments</li>
+    </ul>
+
+    <!-- Content grid -->
+    <div class="mt-10 grid gap-8 lg:grid-cols-3">
+      <!-- Left: company & contact info -->
+      <aside class="space-y-5">
+        <!-- Hero/warehouse image -->
+        <figure class="overflow-hidden rounded-2xl ring-1 ring-black/5 bg-white">
+          <img src="assets/farm.jpg" alt="Yash Port Global — export operations"
+               class="h-52 w-full object-cover"/>
+        </figure>
+
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+          <h3 class="text-lg font-semibold">About Yash Port Global</h3>
+          <p class="mt-2 text-sm text-neutral-700">
+            Based in Nashik, India, we export <strong>onions, bananas, pomegranates, tomatoes, groundnuts, and corn</strong>.
+            Our mission is to deliver quality, consistency, and long-term trade partnerships.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+          <h3 class="text-lg font-semibold">Contact Details</h3>
+          <ul class="mt-3 space-y-2 text-sm text-neutral-700">
+            <li><strong>Email:</strong> <a class="underline hover:no-underline" href="mailto:ishansahire11@gmail.com">ishansahire11@gmail.com</a></li>
+            <li><strong>Phone/WhatsApp:</strong> <a class="underline hover:no-underline" href="https://wa.me/9423971034" target="_blank" rel="noopener">+91 94239 71034</a></li>
+            <li><strong>Location:</strong> Nashik, Maharashtra, India</li>
+            <li><strong>Hours:</strong> Mon–Sat, 9:00–19:00 IST</li>
+          </ul>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="https://wa.me/9423971034" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center rounded-xl bg-green-600 px-4 py-2 text-white text-sm font-semibold hover:bg-green-700">
+              Chat on WhatsApp
+            </a>
+            <a href="mailto:ishansahire11@gmail.com"
+               class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-4 py-2 text-white text-sm font-semibold hover:bg-black">
+              Email Sales
+            </a>
+          </div>
+        </div>
+
+        <!-- Map Embed: Yash Palace, Satana, Nashik -->
+        <figure class="overflow-hidden rounded-2xl ring-1 ring-black/5 bg-white">
+          <figcaption class="px-5 pt-5 pb-2">
+            <h3 class="text-lg font-semibold text-neutral-900">📍 Yash Palace – Satana, Nashik</h3>
+            <p class="text-sm text-neutral-600">Our office is located at Hotel Yash Palace
+Taharabad Rd, behind Ramdas Shopping Complex, Mitra Nagar, Satana, Maharashtra 423301.</p>
+          </figcaption>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3734.805803887649!2d74.19932197470301!3d20.59598670250313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bde62626d62ade9%3A0xa1aee8cbec9803e6!2sHotel%20Yash%20Palace!5e0!3m2!1sen!2sin!4v1756291257554!5m2!1sen!2sin"
+            width="100%" height="280" style="border:0;"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-60 md:h-72">
+          </iframe>
+          <div class="px-5 py-4">
+            <a href="https://maps.app.goo.gl/p7ri5q7GWrd69avx6" target="_blank"
+               class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-4 py-2 text-white text-sm font-semibold hover:bg-neutral-800 transition">
+              View on Google Maps ↗
+            </a>
+          </div>
+        </figure>
+      </aside>
+
+      <!-- Right: Contact form -->
+      <div class="lg:col-span-2">
+        <form id="contactForm" class="rounded-2xl bg-white p-6 md:p-8 ring-1 ring-black/5">
+          <h3 class="text-xl font-semibold">Request a Quote</h3>
+          <p class="mt-1 text-sm text-neutral-600">Share a few details and we’ll get back with pricing &amp; availability.</p>
+
+          <div class="mt-6 grid gap-4 md:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-sm font-medium">Full Name</label>
+              <input name="name" required placeholder="Your Name"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Company</label>
+              <input name="company" placeholder="Company Name"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Email</label>
+              <input type="email" name="email" required placeholder="you@company.com"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Phone / WhatsApp</label>
+              <input name="phone" placeholder="+91 …"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Product</label>
+              <select name="product" class="w-full rounded-xl border border-black/10 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-black/10">
+                <option>Onions</option>
+                <option>Bananas (Cavendish)</option>
+                <option>Pomegranates</option>
+                <option>Tomatoes</option>
+                <option>Groundnuts (Peanuts)</option>
+                <option>Corn (Yellow Maize)</option>
+                <option>Dehydrated &amp; Dried Agro Products</option>
+                <option>Other (specify in message)</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Quantity</label>
+              <input name="quantity" placeholder="e.g., 1 FCL, 24 MT"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div>
+              <label class="mb-1 block text-sm font-medium">Destination Port / Country</label>
+              <input name="destination" placeholder="e.g., Jebel Ali, UAE"
+                     class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"/>
+            </div>
+            <div class="md:col-span-2">
+              <label class="mb-1 block text-sm font-medium">Message</label>
+              <textarea name="message" rows="5" required placeholder="Grades, specs, packaging, timeline…"
+                        class="w-full rounded-xl border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black/10"></textarea>
+            </div>
+            <div class="md:col-span-2 flex items-start gap-2">
+              <input id="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-black/20"/>
+              <label for="consent" class="text-sm text-neutral-700">
+                I agree to be contacted by Yash Port Global regarding my request.
+              </label>
+            </div>
+          </div>
+
+          <!-- Status message -->
+          <div id="formStatus" class="hidden mt-4 rounded-xl px-4 py-3 text-sm"></div>
+
+          <!-- Buttons -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button id="submitBtn" type="submit"
+                    class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 text-white font-semibold hover:bg-black disabled:opacity-60">
+              <span id="btnText">Send Request</span>
+              <svg id="btnSpinner" class="ml-2 hidden animate-spin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4A4 4 0 0 0 8 12H4z"></path>
+              </svg>
+            </button>
+            <a href="https://wa.me/9423971034" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center rounded-xl ring-1 ring-black/10 bg-white px-5 py-3 text-sm font-semibold hover:bg-neutral-50">
+              Quick chat on WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== Footer (drop-in) ===== -->
+<footer class="relative bg-neutral-900 text-neutral-300">
+  <!-- top accent -->
+  <div class="absolute inset-x-0 top-0 h-[3px] bg-amber-500/90"></div>
+
+  <!-- subtle pattern -->
+  <div class="pointer-events-none absolute inset-0 opacity-15"
+       style="background-image:
+         radial-gradient(circle at 1px 1px, rgba(255,255,255,.12) 1px, transparent 1px);
+         background-size: 12px 12px;"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 py-8">
+    <!-- top row -->
+    <div class="flex flex-col items-center gap-3 md:flex-row md:justify-between">
+      <p class="text-sm">
+        © <script>document.write(new Date().getFullYear())</script> Yash Port Global. All rights reserved.
+      </p>
+
+      <p class="text-sm">
+        Website Design by
+        <a href="https://github.com/Ishan1712" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 font-semibold text-white hover:underline">
+          Ishan Ahire
+          <!-- GitHub icon -->
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.1c-3.22.7-3.9-1.4-3.9-1.4-.53-1.35-1.3-1.7-1.3-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.45.11-3.02 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.57.23 2.73.11 3.02.75.82 1.2 1.86 1.2 3.13 0 4.46-2.71 5.43-5.29 5.72.42.37.8 1.09.8 2.2v3.26c0 .31.2.68.8.56A11.5 11.5 0 0 0 12 .5z"/>
+          </svg>
+        </a>
+      </p>
+    </div>
+
+    <!-- divider -->
+    <hr class="my-6 border-white/10">
+
+    <!-- nav links -->
+    <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+      <a href="#home" class="hover:text-white transition">Home</a>
+      <span class="text-white/20">|</span>
+      <a href="#about" class="hover:text-white transition">About</a>
+      <span class="text-white/20">|</span>
+      <a href="#products" class="hover:text-white transition">Products</a>
+      <span class="text-white/20">|</span>
+      <a href="#contact" class="hover:text-white transition">Contact</a>
+
+    </nav>
+  </div>
+</footer>
+<!-- ===== End Footer ===== -->
+
+
+    <!-- tiny JS: navbar reveal + year -->
+<script>
+  // reveal/hide navbar on scroll (~80px)
+  (function () {
+    const nav = document.getElementById("nav");
+    function onScroll() {
+      if (window.scrollY > 80) {
+        nav.classList.remove("opacity-0","-translate-y-6","pointer-events-none");
+        nav.classList.add("opacity-100","translate-y-0");
+      } else {
+        nav.classList.add("opacity-0","-translate-y-6","pointer-events-none");
+        nav.classList.remove("opacity-100","translate-y-0");
+      }
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+    const API_URL = "http://localhost:3001/api/contact"; // your local Node API
+
+  const form = document.getElementById("contactForm");
+  const btn = document.getElementById("submitBtn");
+  const btnText = document.getElementById("btnText");
+  const btnSpinner = document.getElementById("btnSpinner");
+  const statusEl = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+
+      if (json.ok) {
+        showSuccessPanel();
+      } else {
+        showStatus(json.error || "Something went wrong.", "error");
+      }
+    } catch (err) {
+      showStatus("Network error. Please try again.", "error");
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  function setLoading(v) {
+    btn.disabled = v;
+    btnSpinner.classList.toggle("hidden", !v);
+    btnText.textContent = v ? "Sending…" : "Send Request";
+  }
+  function showStatus(msg, type) {
+    statusEl.className = "mt-4 rounded-xl px-4 py-3 text-sm " +
+      (type === "error"
+        ? "bg-rose-50 text-rose-800 ring-1 ring-rose-200"
+        : "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200");
+    statusEl.textContent = msg;
+    statusEl.classList.remove("hidden");
+  }
+  function showSuccessPanel() {
+    form.innerHTML = `
+      <div class="text-center py-10">
+        <div class="mx-auto mb-4 h-12 w-12 rounded-full bg-emerald-100 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-extrabold" style="font-family: var(--brand-font)">Request sent successfully</h3>
+        <p class="mt-2 text-neutral-700 max-w-md mx-auto">
+          Thanks for reaching out. We’ll contact you within 24 hours.
+        </p>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <a href="mailto:ishansahire11@gmail.com"
+             class="inline-flex items-center justify-center rounded-xl bg-neutral-900 px-5 py-3 text-white text-sm font-semibold hover:bg-black">
+            Email us directly
+          </a>
+          <a href="https://wa.me/9423971034" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center rounded-xl ring-1 ring-black/10 bg-white px-5 py-3 text-sm font-semibold hover:bg-neutral-50">
+            WhatsApp follow-up
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
+</script>
+
+  </body>
+</html>

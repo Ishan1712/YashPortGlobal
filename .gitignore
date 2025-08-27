@@ -1,0 +1,8 @@
+# root
+.DS_Store
+*.log
+*.mp4
+
+# backend
+/contact-api/.env
+/contact-api/node_modules
